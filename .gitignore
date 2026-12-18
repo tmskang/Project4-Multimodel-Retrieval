@@ -1,0 +1,18 @@
+# Course model and datasets (restore from the original student package)
+/openclip.npz
+/data.csv
+/demo_data/data.csv
+/demo_data/images/
+/demo_data/cases.json
+/demo_data/reference.npz
+/demo_data/restore_sources/
+/course-local/
+
+# Local editor and Python environment
+/.vscode/
+/.venv/
+__pycache__/
+*.py[cod]
+
+# Generated retrieval results
+/results/
