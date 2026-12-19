@@ -1,0 +1,292 @@
+% ============================================================
+%  深圳大学实验报告模板（SZU Experiment Report Template）
+% This template can be modified according to the specific requirements of your experiment or project.
+% Produced by: Chao Fan and Kewei Ou, AI School of SZU
+% ============================================================
+
+\documentclass[a4paper,12pt]{article}
+
+% ----------------------------
+% 中文与字体支持
+% ----------------------------
+\usepackage{fontspec}    % 字体支持
+\usepackage{xeCJK}       % 中文字体支持
+\IfFontExistsTF{Noto Serif CJK SC}{
+\setCJKmainfont{Noto Serif CJK SC} % 设置中文字体（Overleaf自带Noto字体）
+\setCJKmonofont{Noto Serif CJK SC}
+}{
+\setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}
+\setCJKmonofont{FandolSong-Regular.otf}
+}
+
+% ----------------------------
+% 页面设置与常用宏包
+% ----------------------------
+\usepackage{geometry}    % 页面边距控制
+\geometry{left=1in, right=1in, top=1in, bottom=1in}
+
+\usepackage{longtable}   % 支持长表格
+\usepackage{graphicx}    % 插入图片
+\usepackage{fancyhdr}    % 页眉页脚控制
+\usepackage{tikz}        % 绘制框线等图形
+\usetikzlibrary{calc}    % 坐标计算
+\usepackage{verbatim}    % 显示代码块
+\usepackage{float}       % 控制图片浮动位置（[H]参数）
+
+% ----------------------------
+% 页眉页脚设置
+% ----------------------------
+% \pagestyle{fancy}
+\fancyhf{} % 清空默认页眉页脚
+% \fancyhead[L]{深圳大学实验报告} % 左侧页眉文字
+\fancyhead[C]{} % 中间空
+\fancyhead[R]{} % 右侧空
+
+% ============================================================
+%                      文档开始
+% ============================================================
+
+% Project 4 正文中的公式、三线表与矢量图
+\usepackage{amsmath,booktabs,tabularx}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{flowblue}{HTML}{235780}
+\definecolor{flowline}{HTML}{8FA5BB}
+\definecolor{flowfill}{HTML}{EDF3F8}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\shape}[1]{\texttt{[#1]}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% ============================================================
+% 封面页
+% ============================================================
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    \Huge{\textbf{深 \ 圳 \ 大 \ 学 \ 实 \ 验  \ 报 \ 告}}\\[1.5cm]
+    
+    {\Large\textbf{课程名称}\quad\underline{\makebox[8cm][c]{Python 程序设计}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{项目名称}}
+\underline{\makebox[8cm][c]{NumPy 图文编码与检索}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{学 \quad \quad 院}}
+\underline{\makebox[8cm][c]{人工智能学院}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{专 \quad \quad 业}}
+\underline{\makebox[8cm][c]{人工智能}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{指导教师}}
+\underline{\makebox[8cm][c]{樊超}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{报 \quad 告 \quad 人}}
+\underline{\makebox[3cm][c]{康圳铭}}
+\hspace{0.5cm}
+\textbf{学号}
+\underline{\makebox[3cm][c]{2025681049}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{实验时间}}
+\underline{\makebox[8cm][c]{2026.11.26 - 2026.12.20}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{提交时间}}
+\underline{\makebox[8cm][c]{2026.12.20}}}\\[1.5cm]
+
+    \vfill
+    \Large{\textbf{教务处制}}
+\end{titlepage}
+
+\newpage
+
+% ============================================================
+% 正文部分
+% ============================================================
+% Experiment Objectives
+
+
+\section{Objectives}
+
+本实验使用课程提供的 OpenCLIP ViT-B-32 微调权重，用 NumPy 实现图文编码、双向检索和对称对比损失计算。文搜图返回与输入文本最匹配的图片路径。图搜文从候选记录中取回已有的图片说明（caption）和新闻标题（headline），不生成新描述。实验只进行前向计算，模型参数保持固定。
+
+
+% Experiment Process
+\section{Overview}
+我的工作分为三个阶段。
+\begin{enumerate}
+    \item[Spot 1] 先上传我在 P1 中完成的 \code{image_encoder.py}，在 P4 中复用该图像编码器。
+    \item[Spot 2] 随后完成文本编码器和 CLIP 图文对比部分，计算相似度与对称对比损失。
+    \item[Spot 3] 最后在 Overleaf 编译实验报告，上传编译生成的 PDF 文件。
+\end{enumerate}
+
+% Figure
+\begin{figure}[t]
+    \centering
+    \resizebox{0.92\linewidth}{!}{\begin{tikzpicture}[
+  stage/.style={draw=flowline,fill=flowfill,rounded corners=2pt,text width=6.05cm,minimum height=0.76cm,inner sep=3pt,align=center,font=\small},
+  link/.style={-{Stealth[length=2.0mm]},draw=flowblue,line width=0.75pt},
+  title/.style={font=\small\bfseries,text=flowblue},
+  every node/.style={outer sep=1pt}]
+  \node[title] (ih) at (0,0) {图像塔（TODO-01--06）};
+  \node[title] (th) at (7.5,0) {文本塔（TODO-07）};
+  \node[stage,below=3mm of ih] (i1) {预处理图像 \shape{B,3,224,224}};
+  \node[stage,below=2mm of i1] (i2) {分块展平\quad \shape{B,49,3072}};
+  \node[stage,below=2mm of i2] (i3) {投影、CLS、位置嵌入\, \shape{B,50,768}};
+  \node[stage,below=2mm of i3] (i4) {12 层 Transformer，12 头\\\shape{B,50,768}};
+  \node[stage,below=2mm of i4] (i5) {取 CLS 并投影\quad \shape{B,512}};
+  \node[stage,below=2mm of i5] (i6) {$L_2$ 归一化\quad \shape{B,512}};
+  \node[stage] (t1) at (th |- i1) {分词与填充\quad \shape{B,77}};
+  \node[stage] (t2) at (th |- i2) {词元嵌入\quad \shape{B,77,512}};
+  \node[stage] (t3) at (th |- i3) {加入位置嵌入\quad \shape{B,77,512}};
+  \node[stage] (t4) at (th |- i4) {12 层因果 Transformer，8 头\\\shape{B,77,512}};
+  \node[stage] (t5) at (th |- i5) {取 EOT 并投影\quad \shape{B,512}};
+  \node[stage] (t6) at (th |- i6) {$L_2$ 归一化\quad \shape{B,512}};
+  \foreach \a/\b in {i1/i2,i2/i3,i3/i4,i4/i5,i5/i6,t1/t2,t2/t3,t3/t4,t4/t5,t5/t6}
+    \draw[link] (\a) -- (\b);
+  \node[stage,text width=11.8cm,fill=white,below=6mm of $(i6.south)!0.5!(t6.south)$] (s) {相似度矩阵、候选排名与对称对比损失（TODO-08--09）};
+  \draw[link] (i6.south) -- ++(0,-3mm) -| ([xshift=-2.5cm]s.north);
+  \draw[link] (t6.south) -- ++(0,-3mm) -| ([xshift=2.5cm]s.north);
+\end{tikzpicture}}
+    \caption{图像塔与文本塔的前向流程。两塔分别将每个输入映射为 512 维单位向量。}
+    \label{fig:vit-arch}
+\end{figure}
+
+% Implementation Details
+\section{Implementations}
+根目录 \code{data.csv} 含 20,000 条源记录。程序只对 \code{demo_data} 中的 10 条记录检索。每条记录用 \code{article_id} 关联图片、说明和标题。\code{test.py} 按图库顺序编码图片与原文（说明加标题），生成两个逐行对应的 \shape{10,512} 矩阵。Figure~\ref{fig:vit-arch} 中 $B$ 表示批大小。\par\pagebreak[3]
+\begin{enumerate}
+    \begin{samepage}
+    \item[Part 1] 图像编码（TODO-01--06）。P4 复用的 \code{image_encoder.py} 与 P1 逐字节一致。课程提供了 \code{helpers.py}、预处理程序、权重与参考数据。输入 \shape{B,3,224,224} 划分为 $7\times7$ 个图像块，每块 $3\times32\times32=3072$ 个值。投影后在 49 个图像块前加入分类标记（CLS），叠加位置嵌入得到 \shape{B,50,768}。经过 12 层 Transformer（自注意力网络），首位 CLS 汇聚了整张图像的信息。将该位置的 \shape{B,768} 表示做层归一化、投影和单位化，得到 \shape{B,512}。
+    \par\end{samepage}
+    \item[Part 2] 文本编码（TODO-07）。\code{text_encoder.py} 把 \shape{B,77} 词元编号映射为 \shape{B,77,512} 并加入位置嵌入。12 层因果注意力只允许每个词元读取自身及之前的位置，因此首位无法汇总后文。经过层归一化后，选取每条序列中首个文本结束标记（EOT，编号 49407）的表示，投影并单位化为 \shape{B,512}。P1 的权重只覆盖图像塔。文本塔参数、字节对编码（BPE）的合并规则和损失缩放参数均需从 P4 的完整 \code{openclip.npz} 读取。
+    \item[Part 3] 图文对比（TODO-08--09）。设 $\hat{v}_i$、$\hat{t}_j$ 为归一化图像和文本向量。\code{CLIP.similarity} 用一次矩阵乘法计算 $N$ 张图片与 $M$ 条文本的 \shape{N,M} 相似度矩阵：
+\begin{equation}
+ S_{ij}=\hat{v}_i^{\mathsf T}\hat{t}_j
+ =\frac{v_i^{\mathsf T}t_j}{\lVert v_i\rVert_2\lVert t_j\rVert_2}
+ =\cos(v_i,t_j).
+\end{equation}
+文搜图对全部图片特征与单条文本打分，得到 \shape{N,1}。图搜文对单张图片与全部文本特征打分，得到 \shape{1,M}。分别切片为一维向量，\code{rank} 降序返回原始下标，再从 \code{gallery} 取对应记录。余弦分数表示匹配程度，不能直接解释成概率。
+
+对 $B$ 个图文对，正确配对位于对角线上。将相似度矩阵乘以权重中的缩放因子，得 $Z=\exp(\texttt{logit\_scale})S$。记第 $i$ 行的正确候选为第 $i$ 列，按行计算交叉熵（cross-entropy），再对图搜文和文搜图两个方向取平均：
+\begin{equation}
+ C(A)=-\frac{1}{B}\sum_{i=1}^{B}\log\frac{\exp(A_{ii})}{\sum_{j=1}^{B}\exp(A_{ij})},
+ \qquad L=\frac{C(Z)+C(Z^{\mathsf T})}{2}.
+\end{equation}
+计算前先减去各行最大值以避免指数溢出。计算损失时没有反向传播或参数更新。
+\end{enumerate}
+
+\section{Results}
+
+本地复验环境为 Windows、Python 3.13.18（Conda \code{cv}）、NumPy 2.5.4 和 Pillow 13.0.0，使用 Matplotlib 3.11.2 绘图。在以下目录运行 PowerShell 命令。
+\par\noindent{\small\ttfamily D:/Kang/Documents/Python/Final/Project4-Multimodel-Retrieval}\par
+\begin{small}\begin{verbatim}
+python -B test.py --check
+python -B test.py --text "a person riding a bicycle"
+python -B test.py --image `
+  "demo_data/images/n24_017ea726-ccc3-5ace-840d-11dac408bbea.jpg"
+python -B report/materials/plot_retrieval.py
+\end{verbatim}
+\end{small}
+
+Table~\ref{tab:check} 汇总了独立参考检查、精选案例与命令行查询的结果。词元编号须与教师参考完全一致。两组特征与单精度浮点（FP32）参考的比较采用 $5\times10^{-4}$ 的相对容差和 $5\times10^{-5}$ 的绝对容差。
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\caption{当前版本实测验证结果（十条本地候选）}
+\label{tab:check}
+\smallskip
+\begin{tabularx}{\linewidth}{@{}p{3.1cm}Y p{2.4cm}@{}}
+\toprule
+检查项 & 实际结果 & 结论\\
+\midrule
+分词与图文特征 & 通过独立教师 FP32 参考检查，两组特征均为 \shape{10,512} & PASS\\
+对称对比损失 & $1.2921942248535493\times 10^{-5}$ & 有限、非负\\
+精选文搜图 & T2I-01 至 T2I-05 全部第一名符合预期 & 5/5 PASS\\
+精选图搜文 & I2T-01 至 I2T-05 全部第一名符合预期 & 5/5 PASS\\
+README 文搜图 & bicycle 查询返回第 10 行图片（博物馆画作修复） & 正常退出\\
+README 图搜文 & 熊猫图片返回第 8 行 caption 与 headline & 正常退出\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Figure~\ref{fig:scores} 比较了同一主题的双向查询。两图的横轴按图库原始顺序标注行号 1 至 10，深色柱标出第一名。第 8 行对应程序下标 7。
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/retrieval.pdf}
+\caption{双向检索实测分数。左图查询 \code{a panda}，图片第 8 行第一名（0.713279）；右图查询第 8 行熊猫图片，文本第 8 行第一名（0.811886）。深蓝表示最高项，纵轴为相同的余弦刻度。}
+\label{fig:scores}
+\end{figure}
+
+两个方向都命中第 8 行。图搜文取回的图片说明为 ``A panda relaxing at the Chengdu Research Base of Giant Panda Breeding.''，新闻标题为 ``In Chengdu, Finding Peace in Parks and Heat in Cuisine''。
+
+\section{Discussion}
+
+文搜图时，熊猫图片领先第二名的鸟群图片 0.1610。图搜文时，熊猫原文领先第二名的冰淇淋原文 0.2252。前者以短语 \code{a panda} 查询，后者将同一张图片与完整说明和标题比较，因此两次分数不同。
+
+复验时，默认 Python 3.12.13 在导入 NumPy 时报 \code{ModuleNotFoundError}，退出码为 1。核对解释器和依赖后发现默认环境缺少 NumPy。改用 \code{cv} 环境的 Python 绝对路径后，参考检查、十个精选案例和两条查询均以退出码 0 完成。
+
+十个精选案例验证了本地编码、打分、排序和记录映射。自行车查询却返回博物馆画作修复图片，说明候选中即使缺少相关内容，排序仍会给出第一名。十条精选样本的通过率不能代表全部 20,000 条源记录或开放查询的检索准确率。
+
+\newpage
+
+% ============================================================
+% 批阅与成绩评定页
+% ============================================================
+
+% 绘制正文外框（包含批阅区域）
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[thick] 
+    ($(current page.north west)+(2cm,-3cm)$) 
+    rectangle 
+    ($(current page.south east)+(-2cm,3.5cm)$);
+\end{tikzpicture}
+
+\vspace{1cm}
+
+% 批阅区
+\noindent \textbf{指导教师批阅意见：}
+\vspace{6cm}
+\hfill
+
+\vspace{1cm}
+
+\noindent \textbf{成绩评定：}
+\vspace{2cm}
+\hfill
+
+\vspace{1cm}
+
+\noindent
+\hfill
+\textbf{指导教师签字：}\quad\quad\quad\quad\quad\\[0.5cm]
+
+\hfill
+\textbf{年}\quad\quad
+\textbf{月}\quad\quad
+\textbf{日}\quad
+
+\vspace{1cm}
+
+% 备注部分
+\noindent \textbf{备注：}
+
+% 框外的注释
+\begin{tikzpicture}[remember picture, overlay]
+  \node[
+    anchor=north west,
+    inner sep=0pt,
+    text width=\dimexpr\paperwidth-4cm\relax
+  ] at ($(current page.south west)+(2cm,3.1cm)$) {
+    \begin{minipage}{\dimexpr\paperwidth-4cm\relax}
+      \small
+      \noindent
+      \textbf{注：}\;1、报告内的项目或内容设置，可根据实际情况加以调整和补充。\\[0.2cm]
+      \phantom{\textbf{注：}\;}2、教师批改学生实验报告时间应在学生提交实验报告时间后 10 日内。
+    \end{minipage}
+  };
+\end{tikzpicture}
+
+% ============================================================
+%                      文档结束
+% ============================================================
+
+\end{document}

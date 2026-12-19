@@ -16,3 +16,15 @@ __pycache__/
 
 # Generated retrieval results
 /results/
+
+# LaTeX build intermediates (keep the report source and final PDF)
+/report/materials/latex-build/
+/report/*.aux
+/report/*.log
+/report/*.out
+/report/*.toc
+/report/*.lof
+/report/*.lot
+/report/*.fls
+/report/*.fdb_latexmk
+/report/*.synctex.gz

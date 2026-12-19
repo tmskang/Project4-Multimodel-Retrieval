@@ -1,0 +1,111 @@
+{
+  "text_query": "a panda",
+  "image_query": "demo_data/images/n24_017ea726-ccc3-5ace-840d-11dac408bbea.jpg",
+  "row_number_convention": "1-based cases.json gallery order",
+  "gallery": [
+    {
+      "row": 1,
+      "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+      "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How."
+    },
+    {
+      "row": 2,
+      "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+      "headline": "Celebrating America, Scoop by Frosty Scoop"
+    },
+    {
+      "row": 3,
+      "article_id": "n24_00bce0e8-553b-5136-ac37-6ee9b80a5d11",
+      "headline": "Was Mary Todd Lincoln Driven 'Mad' by a Vitamin Deficiency?"
+    },
+    {
+      "row": 4,
+      "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+      "headline": "Millennial Moms-to-Be Don't Hide the Bump"
+    },
+    {
+      "row": 5,
+      "article_id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+      "headline": "Using the Airbnb Model to Protect the Environment"
+    },
+    {
+      "row": 6,
+      "article_id": "n24_0008f3ae-3f53-53e7-8439-163c0024c186",
+      "headline": "The Athletic Lays Off 8 Percent of Staff"
+    },
+    {
+      "row": 7,
+      "article_id": "n24_013f8125-c120-525a-89c1-e12d6ae07bc6",
+      "headline": "Weekend Auto Calendar: Pebble, Pebble Everywhere"
+    },
+    {
+      "row": 8,
+      "article_id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+      "headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine"
+    },
+    {
+      "row": 9,
+      "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+      "headline": "Met Museum Plans Michelangelo Exhibition"
+    },
+    {
+      "row": 10,
+      "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+      "headline": "Preserving the Past for Museum Visitors of the Future"
+    }
+  ],
+  "image_features_shape": [
+    10,
+    512
+  ],
+  "text_features_shape": [
+    10,
+    512
+  ],
+  "results": [
+    {
+      "direction": "text_to_image",
+      "candidate_scores": [
+        0.4982653856277466,
+        0.5358325242996216,
+        0.5264471769332886,
+        0.521437406539917,
+        0.5523208379745483,
+        0.439296156167984,
+        0.5418615341186523,
+        0.7132792472839355,
+        0.4909460246562958,
+        0.5398275256156921
+      ],
+      "top1_row": 8,
+      "top1_score": 0.7132792472839355,
+      "top2_row": 5,
+      "top2_score": 0.5523208379745483,
+      "top1_article_id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+      "top1_caption": "A panda relaxing at the Chengdu Research Base of Giant Panda Breeding.",
+      "top1_headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine"
+    },
+    {
+      "direction": "image_to_text",
+      "candidate_scores": [
+        0.5536487102508545,
+        0.5866823792457581,
+        0.5389134883880615,
+        0.5130986571311951,
+        0.533112645149231,
+        0.49485036730766296,
+        0.5161521434783936,
+        0.8118861317634583,
+        0.5478579998016357,
+        0.5820441246032715
+      ],
+      "top1_row": 8,
+      "top1_score": 0.8118861317634583,
+      "top2_row": 2,
+      "top2_score": 0.5866823792457581,
+      "top1_article_id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+      "top1_caption": "A panda relaxing at the Chengdu Research Base of Giant Panda Breeding.",
+      "top1_headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine"
+    }
+  ]
+}

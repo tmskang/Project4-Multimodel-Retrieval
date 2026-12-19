@@ -1,0 +1,51 @@
+Run time: 2026-12-19T18:10:15.403239+08:00
+Working directory: D:\Kang\Documents\Python\Final\Project4-Multimodel-Retrieval
+OPENBLAS_NUM_THREADS=4; OMP_NUM_THREADS=4
+
+[PATH Python]
+python -B test.py --check
+Traceback (most recent call last):
+  File "D:\Kang\Documents\Python\Final\Project4-Multimodel-Retrieval\test.py", line 9, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+Exit code: 1
+
+[CV Python version]
+C:\Users\Kang\miniconda3\envs\cv\python.exe -B --version
+Python 3.13.18
+Exit code: 0
+
+[CV dependencies]
+C:\Users\Kang\miniconda3\envs\cv\python.exe -B -c "import numpy, PIL, matplotlib; print(\"NumPy\",numpy.__version__); print(\"Pillow\",PIL.__version__); print(\"Matplotlib\",matplotlib.__version__)"
+NumPy 2.5.4
+Pillow 13.0.0
+Matplotlib 3.11.2
+Exit code: 0
+
+[Reference check]
+C:\Users\Kang\miniconda3\envs\cv\python.exe -B test.py --check
+PASS: image/text embeddings agree with teacher FP32 reference
+PASS: symmetric CLIP loss = 1.2921942248535493e-05
+T2I-01 PASS For Naomi Watts, Art Is Like a Tattoo. She Explains How.
+T2I-02 PASS Celebrating America, Scoop by Frosty Scoop
+T2I-03 PASS Was Mary Todd Lincoln Driven 'Mad' by a Vitamin Deficiency?
+T2I-04 PASS Millennial Moms-to-Be Don't Hide the Bump
+T2I-05 PASS Using the Airbnb Model to Protect the Environment
+I2T-01 PASS The Athletic Lays Off 8 Percent of Staff
+I2T-02 PASS Weekend Auto Calendar: Pebble, Pebble Everywhere
+I2T-03 PASS In Chengdu, Finding Peace in Parks and Heat in Cuisine
+I2T-04 PASS Met Museum Plans Michelangelo Exhibition
+I2T-05 PASS Preserving the Past for Museum Visitors of the Future
+Passed 10/10 curated examples; 10 candidates; this is not dataset accuracy.
+Exit code: 0
+
+[README text query]
+C:\Users\Kang\miniconda3\envs\cv\python.exe -B test.py --text "a person riding a bicycle"
+D:\Kang\Documents\Python\Final\Project4-Multimodel-Retrieval\demo_data\images\n24_03abf0c4-9202-55fc-abf2-2e2f3427b322.jpg
+Exit code: 0
+
+[README image query]
+C:\Users\Kang\miniconda3\envs\cv\python.exe -B test.py --image demo_data/images/n24_017ea726-ccc3-5ace-840d-11dac408bbea.jpg
+caption: A panda relaxing at the Chengdu Research Base of Giant Panda Breeding.
+headline: In Chengdu, Finding Peace in Parks and Heat in Cuisine
+Exit code: 0
