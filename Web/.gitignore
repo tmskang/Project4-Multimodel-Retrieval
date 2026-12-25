@@ -1,0 +1,5 @@
+gallery/*.npz
+gallery/*.tmp
+gallery/records.json
+gallery/images/
+.run/
