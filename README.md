@@ -1,5 +1,7 @@
 # P4：NumPy 图文编码与检索（学生版）
 
+想直接体验文搜图和图搜文？请看 [Web 快速启动](#web-快速启动)，下载 [v1.0.0 的模型和 410 组图文](https://github.com/tmskang/Project4-Multimodel-Retrieval/releases/tag/v1.0.0)。
+
 完成真实 OpenCLIP ViT-B-32 的图像编码、文本编码、相似度和目标函数练习。学生模型代码直接来自课程原学生版：保留 **TODO-01 至 TODO-09，共 45 处步骤空位**。只填写 `image_encoder.py`、`text_encoder.py`、`clip.py` 中标记的步骤；预处理、已有步骤、参数和参考数据保持原样。
 
 | 练习 | 文件与方法 | 保留的步骤空位 | 内容 |
@@ -56,3 +58,50 @@ python -B test.py --text "a basketball player" --output results
 依据每个空位旁的 Step 说明实现计算，并运行独立参考与十案例检查。记录运行方法、检查结果、主要维度变化及调试过程；保留原九组练习。评分、报告、展示及截止时间以课程已发布要求为准。
 
 学生包不包含完整实现或逐步答案。
+
+## Web 快速启动
+
+网页使用 Project 4 的 NumPy OpenCLIP 模型和 Matplotlib。以下步骤适用于全新安装，已用 Python 3.12 验证。
+
+1. 下载 [v1.0.0 源码](https://github.com/tmskang/Project4-Multimodel-Retrieval/archive/refs/tags/v1.0.0.zip) 并解压，或者运行 `git clone --branch v1.0.0 https://github.com/tmskang/Project4-Multimodel-Retrieval.git`。
+2. 下载 [model.zip](https://github.com/tmskang/Project4-Multimodel-Retrieval/releases/download/v1.0.0/model.zip) 和 [gallery-410.zip](https://github.com/tmskang/Project4-Multimodel-Retrieval/releases/download/v1.0.0/gallery-410.zip)，将两个 ZIP 放在本 README 所在目录。已有个人图库的用户请先备份 `Web/gallery/`，解压会覆盖图库清单和特征缓存。
+3. 在该目录打开终端，执行以下命令。已有同一份课程权重 `openclip.npz` 时可跳过模型包的下载和解压。
+
+```bash
+python -m zipfile -e model.zip .
+python -m zipfile -e gallery-410.zip .
+python -m pip install -r Web/requirements.txt
+python Web/app.py
+```
+
+浏览器打开 [本地检索页](http://127.0.0.1:8000)，输入 `a panda` 试搜，或进入“我的图库”查看 410 条记录。停止时在该终端按 Ctrl+C。
+
+如果 8000 端口已被占用，改用 8001：
+
+```bash
+python -c "import uvicorn; from Web.app import app; uvicorn.run(app, host='127.0.0.1', port=8001)"
+```
+
+然后打开 http://127.0.0.1:8001 。
+
+页面支持文搜图和图搜文，并显示相似度柱状图。也可以在“我的图库”里添加新的图文。
+
+### 直接使用预计算特征
+
+初始图库有 410 组图文：课程自带的 10 组演示样例，加上从本项目根目录 `data.csv` 所记录的 N24News 图文数据中按主题抽取并下载的 400 组。`data.csv` 共 20,000 条纽约时报 / N24News 记录，含标题、图片说明和图片网址。
+
+解压后，项目根目录应有 `openclip.npz`。图库包保留了原有目录结构，包含 `demo_data/images/` 下的 10 张图片、`Web/gallery/images/` 下的 400 张图片、`Web/gallery/records.json` 和 `Web/gallery/features.npz`。直接启动 Web 只需要这两个资源包和源码。
+
+首次启动会校验图片、按顺序排列的图文记录、模型权重和编码相关源码的内容。文件时间、所在目录以及 Python 源码的 LF/CRLF 换行差异不影响复用。匹配时直接读取两组预计算的 512 维向量。缓存缺失、旧版校验标识或内容不匹配时，程序会根据当前图库重新编码。
+
+### 可选：从课程数据重新构建图库
+
+仅在需要重新抽样时运行下方脚本。它会替换当前清单和特征缓存，原有的个人图文条目也会从清单中移除。请先停止 Web 服务并备份个人图库。
+
+重建需要课程包中的 `data.csv`、`demo_data/cases.json`、`demo_data/images/` 和 `openclip.npz`，以及可访问原始图片网址的网络环境。课程的 `test.py --check` 还需课程包中的 `demo_data/reference.npz`。
+
+```bash
+python -B Web/build_gallery.py
+```
+
+脚本保留 10 组演示样例，按各主题在 CSV 中的比例分配 400 个名额，复用已下载图片并补充下载，再重建记录和特征。网址可用性和并发下载完成顺序会影响入选图片及排列顺序。需要复现本次发布的 410 组图文时，直接使用上方图库包。

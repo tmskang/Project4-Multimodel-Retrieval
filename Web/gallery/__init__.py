@@ -16,6 +16,10 @@ RECORDS = ROOT / "records.json"
 FEATURES = ROOT / "features.npz"
 UPLOADS = ROOT / "images"
 DEMO = PROJECT / "demo_data"
+ENCODER_FILES = (
+    "clip.py", "helpers.py", "image_encoder.py", "text_encoder.py",
+    "preprocess_image.py", "preprocess_text.py",
+)
 
 
 @contextmanager
@@ -68,27 +72,43 @@ def load_records():
     return records
 
 
+def file_digest(path):
+    """Stream binary inputs so hashing the checkpoint uses bounded memory."""
+    digest = sha256()
+    with path.open("rb") as file:
+        for block in iter(lambda: file.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.digest()
+
+
 def fingerprint(records):
-    # Include file metadata so edits to the model, photos or record order invalidate the cache.
-    digest = sha256(json.dumps(records, sort_keys=True).encode())
-    paths = [PROJECT / "openclip.npz", *sorted(PROJECT.glob("*.py"))]
-    for path in paths + [image_path(row) for row in records]:
-        stat = path.stat()
-        digest.update(f"{path.name}:{stat.st_size}:{stat.st_mtime_ns}".encode())
-    return digest.hexdigest()
+    """Bind each feature row to the same inputs across checkouts and ZIP extracts."""
+    manifest = json.dumps(records, sort_keys=True, separators=(",", ":"))
+    digest = sha256(manifest.encode("utf-8"))
+    digest.update(file_digest(PROJECT / "openclip.npz"))
+    for filename in ENCODER_FILES:
+        # Universal newlines make LF and CRLF checkouts equivalent.
+        source = (PROJECT / filename).read_text(encoding="utf-8")
+        digest.update(sha256(source.encode("utf-8")).digest())
+    for row in records:
+        digest.update(file_digest(image_path(row)))
+    return "content-v1:" + digest.hexdigest()
 
 
-def save_features(records, images, texts):
+def save_features(records, images, texts, *, cache_key=None):
+    if cache_key is None:
+        cache_key = fingerprint(records)
     with atomic_write(FEATURES) as path, path.open("wb") as file:
-        np.savez_compressed(file, fingerprint=fingerprint(records),
+        np.savez_compressed(file, fingerprint=cache_key,
                             img_feature=images, text_feature=texts)
 
 
 def load_features(model, records):
+    cache_key = fingerprint(records)
     if FEATURES.exists():
         try:
             with np.load(FEATURES, allow_pickle=False) as data:
-                if str(data["fingerprint"]) == fingerprint(records):
+                if str(data["fingerprint"]) == cache_key:
                     images, texts = data["img_feature"], data["text_feature"]
                     if all(
                         x.shape == (len(records), 512)
@@ -105,5 +125,5 @@ def load_features(model, records):
         model.encode_text([row["text"] for row in records[start:start + 16]])
         for start in range(0, len(records), 16)
     ])
-    save_features(records, images, texts)
+    save_features(records, images, texts, cache_key=cache_key)
     return images, texts
